@@ -4,7 +4,7 @@ import { validate, buildPayload } from './logic.js';
 
 const STORE = 'kando-apply-v1';
 const DONE_TITLE = 'アンケートを受け付けました';
-const DONE_MSG = 'アンケートありがとうございます。エイムを良くできると思った方に、@Coaching_yutaro から DM でご連絡します。DM が届かない場合は、今回はお受けできなかったということになります。';
+const DONE_MSG = 'アンケートありがとうございます。@Coaching_yutaro からお礼の DM をお送りします。エイムを良くできると思った方には、そのあと日程のご連絡をします。日程のご連絡がない場合は、今回はお受けできなかったということになります。';
 const SEND_ERR = '送信できませんでした。通信の状態を確かめて、もう一度押してください。';
 const NOT_READY = 'いまは申し込みの準備中です。少しあとで、もう一度お試しください。';
 const BTN = 'この内容で申し込む';
