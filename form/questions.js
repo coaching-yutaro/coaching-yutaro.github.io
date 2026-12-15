@@ -6,7 +6,7 @@
 export const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSelPJ8smkgGO4itT80Fc4oLn1QKReG0mnj0Smf2vtCC3lV78A/formResponse';
 
 export const QUESTIONS = [
-  { entry: 275951407, type: 'text', title: 'X の ID', help: 'DM でご連絡します。@ のあとの名前を書いてください。', placeholder: '@Coaching_yutaro', required: true },
+  { entry: 275951407, type: 'text', title: 'X の ID', help: 'DM でご連絡します。@ のあとの名前を書くか、プロフィールのリンクを貼るか、下のボタンでプロフィールのスクショを選んでください。', placeholder: '@Coaching_yutaro', required: true },
   { entry: 1483390426, type: 'radio', title: 'コース', required: true,
     choices: ['2時間 5,000円（おすすめ）', '1時間 3,000円（サクッと）'] },
   { entry: 881342497, type: 'list', title: '今のランク', required: true,

@@ -52,6 +52,126 @@ function titleNodes(q) {
   return [h('span', { text: q.title }), q.required ? h('span', { class: 'req', 'aria-hidden': 'true', text: '＊' }) : null];
 }
 
+// ---------- 希望の日時：ホットペッパーのように、都合のよい時間を表から全部 ○ で選ぶ（本人 2026-12-15） ----------
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const HOURS = Array.from({ length: 14 }, (_, i) => 10 + i); // 10時〜23時に始める
+const DAYS = (() => { const out = []; const d0 = new Date(); d0.setHours(0, 0, 0, 0); for (let i = 1; i <= 14; i++) { const d = new Date(d0); d.setDate(d0.getDate() + i); out.push(d); } return out; })();
+const dayKey = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
+const dayLabel = (d) => `${dayKey(d)}(${WD[d.getDay()]})`;
+
+function slotsText(sel, note) {
+  const lines = DAYS.map((d) => {
+    const hs = HOURS.filter((hh) => sel.has(`${dayKey(d)}|${hh}`));
+    return hs.length ? `${dayLabel(d)}　${hs.map((hh) => hh + '時').join('・')}` : '';
+  }).filter(Boolean);
+  if (note.trim()) lines.push('メモ：' + note.trim());
+  return lines.join('\n');
+}
+
+function renderSlots(q, help, err) {
+  const sel = new Set(Array.isArray(answers.__slots) ? answers.__slots : []);
+  let note = typeof answers.__slotNote === 'string' ? answers.__slotNote : '';
+  let week = 0;
+  const box = h('div', { class: 'field slots', 'data-entry': q.entry });
+  const sum = h('p', { class: 'slot-sum', 'aria-live': 'polite' });
+  const range = h('span', { class: 'slot-range' });
+  const table = h('table', { class: 'slot-table' });
+  const prev = h('button', { type: 'button', class: 'slot-nav-btn', text: '◀ 前の週' });
+  const next = h('button', { type: 'button', class: 'slot-nav-btn', text: '次の週 ▶' });
+  const update = () => {
+    answers.__slots = [...sel];
+    answers.__slotNote = note;
+    setAnswer(q, slotsText(sel, note), box);
+    sum.textContent = sel.size ? `選んだ時間：${sel.size}つ` : 'まだ選んでいません';
+  };
+  const draw = () => {
+    const days = DAYS.slice(week * 7, week * 7 + 7);
+    range.textContent = `${dayKey(days[0])}〜${dayKey(days[days.length - 1])}`;
+    prev.disabled = week === 0; next.disabled = week === 1;
+    table.replaceChildren(
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'slot-corner', text: '時間' }),
+        days.map((d) => h('th', { scope: 'col', class: d.getDay() === 0 ? 'sun' : d.getDay() === 6 ? 'sat' : null }, h('span', { text: dayKey(d) }), h('b', { text: WD[d.getDay()] }))))),
+      h('tbody', {}, HOURS.map((hh) => h('tr', {}, h('th', { scope: 'row', text: `${hh}:00` }),
+        days.map((d) => {
+          const k = `${dayKey(d)}|${hh}`;
+          const b = h('button', { type: 'button', class: 'slot', 'aria-pressed': sel.has(k) ? 'true' : 'false', 'aria-label': `${dayLabel(d)} ${hh}時` });
+          b.addEventListener('click', () => { if (sel.has(k)) sel.delete(k); else sel.add(k); b.setAttribute('aria-pressed', sel.has(k) ? 'true' : 'false'); update(); });
+          return h('td', {}, b);
+        })))));
+  };
+  prev.addEventListener('click', () => { week = 0; draw(); });
+  next.addEventListener('click', () => { week = 1; draw(); });
+  const noteId = `q-${q.entry}-note`;
+  const noteInput = h('input', { type: 'text', id: noteId, placeholder: '例：水曜日ならいつでも大丈夫です', autocomplete: 'off' });
+  noteInput.value = note;
+  noteInput.addEventListener('input', () => { note = noteInput.value; update(); });
+  box.append(
+    h('span', { class: 'label' }, titleNodes(q)),
+    h('span', { class: 'help', text: 'コーチングを始められる時間を、すべてタップして ○ にしてください。いただいた中から日程を決めて、DM でご連絡します。' }),
+    h('div', { class: 'slot-nav' }, prev, range, next),
+    h('div', { class: 'slot-wrap' }, table),
+    sum,
+    h('label', { class: 'slot-note', for: noteId }, h('span', { text: 'ほかに伝えたいこと（なくても大丈夫です）' }), noteInput),
+    err);
+  draw();
+  sum.textContent = sel.size ? `選んだ時間：${sel.size}つ` : 'まだ選んでいません';
+  return box;
+}
+
+// ---------- X の ID：プロフィールのスクショから読み取る（画像はスマホの中で読むだけで、どこにも送らない） ----------
+const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+function loadTess() {
+  if (window.Tesseract) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = TESS; s.onload = res; s.onerror = () => rej(new Error('load')); document.head.append(s); });
+}
+// 読む前に、白い背景に黒い字へ（X の黒い画面・灰色の小さい字でも読めるように）。大きさもそろえる
+async function prepImage(file) {
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  const scale = Math.min(3, Math.max(1, 1600 / img.naturalWidth));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height); const px = d.data;
+  let sum = 0; for (let i = 0; i < px.length; i += 4) sum += (px[i] + px[i + 1] + px[i + 2]) / 3;
+  const dark = sum / (px.length / 4) < 128;
+  for (let i = 0; i < px.length; i += 4) {
+    let v = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114);
+    if (dark) v = 255 - v;
+    v = v < 170 ? 0 : 255; // 灰色の字も黒にする
+    px[i] = px[i + 1] = px[i + 2] = v;
+  }
+  g.putImageData(d, 0, 0);
+  URL.revokeObjectURL(img.src);
+  return c;
+}
+async function readXId(file) {
+  await loadTess();
+  const { data } = await window.Tesseract.recognize(await prepImage(file), 'eng');
+  const ids = [...data.text.matchAll(/@\s?([A-Za-z0-9_]{2,15})/g)].map((m) => m[1]).filter((x) => x.toLowerCase() !== 'coaching_yutaro');
+  window.__ocrText = data.text; // 確かめ用
+  return ids[0] || '';
+}
+function shotPicker(q, ctrl, box) {
+  const fid = `q-${q.entry}-shot`;
+  const file = h('input', { type: 'file', id: fid, accept: 'image/*', class: 'xshot-file' });
+  const msg = h('span', { class: 'xshot-msg', 'aria-live': 'polite' });
+  file.addEventListener('change', async () => {
+    const f = file.files && file.files[0];
+    if (!f) return;
+    msg.textContent = '読み取っています…（10秒ほどかかります）';
+    try {
+      const xid = await readXId(f);
+      if (xid) { ctrl.value = '@' + xid; setAnswer(q, ctrl.value, box); msg.textContent = `読み取った ID：@${xid}　ちがっていたら、上の欄で直してください`; }
+      else msg.textContent = 'ID を読み取れませんでした。上の欄に入力してください';
+    } catch (e) {
+      msg.textContent = '読み取れませんでした。通信の状態を確かめるか、上の欄に入力してください';
+    }
+    file.value = '';
+  });
+  return h('div', { class: 'xshot' }, h('label', { class: 'xshot-btn', for: fid, text: 'プロフィールのスクショから読み取る' }), file, msg);
+}
+
 function renderQuestion(q) {
   const id = `q-${q.entry}`;
   const errId = `err-${q.entry}`;
@@ -60,6 +180,8 @@ function renderQuestion(q) {
   const help = q.help ? h('span', { class: 'help', id: helpId, text: q.help }) : null;
   const err = h('p', { class: 'err', id: errId, 'aria-live': 'polite' });
   const described = [help ? helpId : null, errId].filter(Boolean).join(' ');
+
+  if (q.title === '希望の日時') return renderSlots(q, help, err);
 
   if (q.type === 'text' || q.type === 'para' || q.type === 'list') {
     const box = h('div', { class: 'field', 'data-entry': q.entry });
@@ -80,7 +202,8 @@ function renderQuestion(q) {
       ctrl.value = value;
       ctrl.addEventListener('input', () => setAnswer(q, ctrl.value, box));
     }
-    box.append(...[h('label', { for: id }, titleNodes(q)), help, ctrl, err].filter(Boolean));
+    const extra = q.title === 'X の ID' ? shotPicker(q, ctrl, box) : null;
+    box.append(...[h('label', { for: id }, titleNodes(q)), help, ctrl, extra, err].filter(Boolean));
     return box;
   }
 

@@ -17,3 +17,30 @@
 .done .done-mark { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 28px; font-weight: 900; }
 .done h3 { margin: 0 0 8px; font-size: 19px; }
 .done p { margin: 0; line-height: 1.8; text-align: left; }
+/* 希望の日時：表から ○ で選ぶ */
+.slots .slot-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 8px; font-size: 14px; font-weight: 700; }
+.slots .slot-nav-btn { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 1px solid var(--line, #dcdfe4); color: var(--ink); padding: 6px 10px; cursor: pointer; }
+.slots .slot-nav-btn:disabled { opacity: .35; cursor: default; }
+.slots .slot-wrap { overflow-x: auto; }
+.slot-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; text-align: center; }
+.slot-table th, .slot-table td { border: 1px solid var(--line, #dcdfe4); padding: 0; }
+.slot-table thead th { padding: 4px 0; font-weight: 700; line-height: 1.3; background: #fafafa; }
+.slot-table thead th span { display: block; font-size: 11px; }
+.slot-table thead th b { display: block; font-size: 12px; }
+.slot-table thead th.sat { color: #1f5fbf; }
+.slot-table thead th.sun { color: #c3122f; }
+.slot-table .slot-corner { width: 3.4em; font-size: 10px; color: var(--sub); }
+.slot-table tbody th { font-weight: 400; color: var(--sub); font-size: 11px; background: #fafafa; }
+.slot-table .slot { display: block; width: 100%; height: 34px; border: 0; background: #fff; cursor: pointer; font: inherit; font-size: 16px; color: #c8ccd3; }
+.slot-table .slot::before { content: "－"; }
+.slot-table .slot[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, #fff); color: var(--accent); font-weight: 700; }
+.slot-table .slot[aria-pressed="true"]::before { content: "○"; }
+.slots .slot-sum { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--accent); }
+.slots .slot-note { display: block; margin-top: 10px; font-weight: 400; }
+.slots .slot-note span { display: block; font-size: 13px; color: var(--sub); margin-bottom: 4px; }
+/* X の ID：スクショから読み取る */
+.xshot { margin-top: 8px; }
+.xshot-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.xshot-btn { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); padding: 7px 12px; cursor: pointer; background: #fff; }
+.xshot-msg { display: block; font-size: 12.5px; color: var(--sub); margin-top: 6px; }
+.xshot-file:focus-visible + .xshot-msg, .xshot-btn:focus-within { outline: 2px solid var(--accent); }
