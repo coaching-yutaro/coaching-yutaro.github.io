@@ -7,7 +7,7 @@
 <link rel="icon" href="img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@300;400;700&family=Barlow+Condensed:wght@200;300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@300;400;700&family=Barlow+Condensed:wght@200;300&family=Shippori+Mincho+B1:wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -205,6 +205,35 @@ footer{padding:30px 20px 120px;font-size:12px;color:var(--sub);border-top:1px so
 .chap i{flex:1;height:2px;background:var(--line);position:relative}
 .chap i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .2s}
 .sec[data-chap]>.w::before{content:attr(data-label);display:block;font-size:12px;color:var(--red);font-weight:700;margin-bottom:10px;letter-spacing:.08em}
+
+/* 本人「赤の主張が強い」→ 赤は落ち着いた深い赤にして、押してほしい所（ボタン・申し込む・結果の「受けたあと」）だけに。大きな一言と見出しの太字は金に */
+/* 本人「赤も金色と馴染むような色合いにして」→ 茶色みのある深い赤（えんじ寄り）。ボタンは赤のグラデーションに金の細いふち */
+:root{--red:#8c2f2c;--redg:linear-gradient(170deg,#a23d36,#7a2624);--goldc:#a8873f;--gold:linear-gradient(170deg,#e2c990,#a8873f 55%,#d0b273);--ink:#22201e;--line:#e6e0d6;--bg2:#f7f4ef;--sub:#756e66}
+body{letter-spacing:.03em}
+/* 字：見出しは細い明朝、数字は欧文の細いセリフ（金の版と同じ） */
+.hero h1,.sec h2,.story h3,.refund h3,.course .c,.dmrep h3,.tl-1,.tl-2,.chap [data-chap-n]{font-family:"Shippori Mincho B1","Yu Mincho",serif}
+.hero h1{font-weight:400;letter-spacing:.04em}
+.hero h1 b,.sec h2 b{font-weight:600}
+.giant b,.tl-0,.tl-2 i,.sub3 b,.nums b,.course .p,.flow li::before,.meter strong,.vids .d{font-family:"Cormorant Garamond","Shippori Mincho B1",serif;font-weight:400;font-variant-numeric:lining-nums}
+.giant b{font-size:clamp(80px,23vw,130px);letter-spacing:0}
+.dmrep h3{font-weight:600;font-size:22px}
+/* 金：線と飾り */
+.tl,.nums,.flow,.faq details:first-child,.course{border-top-color:var(--goldc)}
+.giant{border-top:1px solid var(--goldc);box-shadow:0 -4px 0 -3px var(--goldc)}
+.feat,.refund{border-top:1px solid var(--goldc)}
+.course.rec{border-top:1px solid var(--goldc);box-shadow:0 -4px 0 -3px var(--goldc)}
+.tl-0,.feat b,.course .p,.hero h1 b,.sec h2 b,.story h3 b{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap [data-chap-n],.sec[data-chap]>.w::before,.course .tag{color:var(--goldc)}
+.chap i b{background:var(--gold)}
+.dm-shot img{border-color:#e8dcc4}
+/* 赤：押してほしい所だけ */
+.refund h3{color:var(--ink)}
+.table td b{color:var(--red)}
+.cta,.btn,#form-root button.cta{background:var(--redg);color:#fbf3e4;box-shadow:inset 0 0 0 1px rgba(226,201,144,.55)}
+.cta small{color:#ecd9a8;opacity:1}
+.bar a{color:var(--red);border-bottom-color:var(--goldc)}
+.toggles button[aria-pressed=true] .sw{background:var(--red)}
+#form-root .done{border-top:1px solid var(--goldc);box-shadow:0 -4px 0 -3px var(--goldc)}
 
 </style>
 
