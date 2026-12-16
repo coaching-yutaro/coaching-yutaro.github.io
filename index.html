@@ -117,6 +117,22 @@ a.rv{text-decoration:none;color:inherit}
 .table td b{font-weight:700;color:var(--red);font-size:17px}
 .table td small{display:block;color:var(--sub);font-size:12px;margin-top:4px;line-height:1.7}
 .table img{margin-top:8px}
+/* DM で届いた報告（2026-12-16）：本物の DM のスクショを縦に並べる（本人「再加工した形じゃなくて、本当に DM をスクショして、それを羅列してほしい」）。名前・アイコンは写っていない */
+.dmrep{margin-top:44px;padding-top:26px;border-top:1px solid var(--ink)}
+.dmrep h3{font-size:20px;font-weight:700;margin:0 0 16px;line-height:1.5}
+.dm-num{display:flex;align-items:flex-end;gap:10px}
+.dm-num b{font-family:var(--num);font-weight:200;font-size:clamp(88px,27vw,128px);line-height:.82;letter-spacing:-.02em;color:var(--red)}
+.dm-num span{font-size:14px;line-height:1.6;padding-bottom:6px}
+.dm-num span strong{display:block;font-size:17px}
+.dm-more{font-size:13px;color:var(--sub);margin:12px 0 24px}
+.dm-shot{margin:0}
+.dm-shot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dm-tag{display:block;font-size:11px;font-weight:700;color:var(--red);letter-spacing:.04em;margin:0 0 5px}
+.dm-pair{display:grid;gap:6px}
+.dm-pair .arrow{color:var(--red);font-size:20px;line-height:1;padding-left:14px}
+.dm-pn{font-size:12px;color:var(--sub);margin:8px 0 28px}
+.dm-list{display:grid;gap:18px}
+.dmrep .note{margin-top:16px}
 .nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
 .nums div{padding:16px 0;border-bottom:1px solid var(--line)}
 .nums div:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
@@ -264,6 +280,15 @@ footer{padding:30px 20px 120px;font-size:12px;color:var(--sub);border-top:1px so
   <tr><td>ゴリ押しの感度</td><td><b>当て感向上</b><small>「自分の今までの感度は加速マックスで敵に無理矢理吸い付かせてゴリ押す雑な感度だったのが細かい設定までしてもらってめちゃくちゃ当て感向上😳✨」<br><a class="xlink" href="https://x.com/maitakecom/status/1486694907615973378" target="_blank" rel="noopener">@maitakecom　2022.01　X で見る</a></small></td></tr>
   <tr><td>心が折れた</td><td><b>モチベも上がる</b><small>「弾が当たらなくてエイムが下手で病みまくって心折れた時に藁にもすがる思いで感度コーチング受けたけど見てもらえてよかった☺️前より当たりやすくなったしモチベも上がるぅ🤤」<br><a class="xlink" href="https://x.com/GameMenhera/status/1459967660867739650" target="_blank" rel="noopener">@GameMenhera　2021.11　X で見る</a></small></td></tr>
   </tbody></table>
+  <div class="dmrep">
+  <h3>DM でも、報告が届いています。</h3>
+  <div class="dm-num"><b>31</b><span>人<strong>「マスターに行けました」の DM</strong></span></div>
+  <p class="dm-more">ほかにも、ダブハン・爪痕・初ダイヤの報告がたくさん届いています。</p>
+  <div class="dm-pair"><figure class="dm-shot"><figcaption class="dm-tag">申し込む前</figcaption><img src="img/dm/pair1.png" width="349" height="296" alt="DM のスクショ：本当ですか！すいません本当にありがとうございます。あと一つ質問なんですが、感度コーチングを受けた方でランクがマスターとかプレデターの方とかいらっしゃいましたか？もしくはダイヤからマスター、プレデターに行った方とかもいるんですか？正直私は5000円支払ってどこまで上手くなるか不安です。実績も見てますし疑っているわけではないのですが、そう言う方もいらっしゃるのか気になり聞きに来てしまいました…" loading="lazy"></figure><div class="arrow" aria-hidden="true">↓</div><figure class="dm-shot"><figcaption class="dm-tag">受けたあと</figcaption><img src="img/dm/pair2.png" width="349" height="80" alt="DM のスクショ：直撮りで申し訳ないんですけどちゃんとマスター行けました！" loading="lazy"></figure></div>
+  <p class="dm-pn">同じ方からの DM です。</p>
+  <div class="dm-list"><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm01.png" width="349" height="124" alt="DM のスクショ：感度コーチングのおかげでバトロワで初めてマスターにいけました！ありがとうございます" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">ダイヤ</figcaption><img src="img/dm/dm02.png" width="349" height="142" alt="DM のスクショ：コーチングしてもらったおかげで4時間でプラチナⅡからダイヤまでいけました！自分の成長が実感できてうれしいです！改めてありがとうございました" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm03.png" width="349" height="134" alt="DM のスクショ：前シーズンの終わりに感度コーチングしてもらって今シーズン初マスターいけました！感度コーチングしてもらったおかげです！ありがとうございました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">ダブハン</figcaption><img src="img/dm/dm04.png" width="317" height="98" alt="DM のスクショ：こんばんは！ついにダブハン取れました！コーチングありがとうございました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm05.png" width="349" height="134" alt="DM のスクショ：こんばんは！エイムに自信が持てるようになり動きにも余裕が生まれ、マスター行くことができました！ありがとうございました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">撃ち合い</figcaption><img src="img/dm/dm06.png" width="349" height="124" alt="DM のスクショ：フレンドにプレデター2桁の方がいるんですけど、さっき教えてもらった4-3リニア小を使って1vs1したら何回か撃ち勝てました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm07.png" width="349" height="160" alt="DM のスクショ：こんばんわ！この間、感度コーチングを受けたものです！おかげさまで、マスターに行くことができました！特に腰撃ち精度にはずっと満足してます！ありがとうございました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">ダメージ</figcaption><img src="img/dm/dm08.png" width="349" height="214" alt="DM のスクショ：お疲れ様です、お久しぶりです。前回のコーチングから約1ヶ月経ったので報告に来ました！コーチングを受ける前と今では確実に強くなったと思えます！今まで1000ダメージも超えるのがたまたまだったのが頻度が増えたり2000出すこともできました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm09.png" width="349" height="98" alt="DM のスクショ：ゆたさーん！今spもしっかりマスターいけました！なんなら余裕でした。あれ以来エイムの吸いつきやばいっす" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">ダブハン</figcaption><img src="img/dm/dm10.png" width="349" height="286" alt="DM のスクショ：コーチングしてもらってよかったです！一か月ちょい感度変えずに使ってます！慣れてきて最近かなりエイムよくなってきました！ダブハンも初めてとれたしタテハンくらいはごくざらにとれるようになりました。明らかにコーチングするまえの感度の時より遥かにエイムいいです！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm11.png" width="349" height="160" alt="DM のスクショ：お久しぶりです！実は僕もコーチングの後にマスター到達してました！感度コーチングで当て感爆上がりしてすんなり行けましたありがとうございます！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">当て感</figcaption><img src="img/dm/dm12.png" width="349" height="134" alt="DM のスクショ：今アリーナランクに行ってみたのですが、今まで当たらなくて避けていたフラトラがすごい当たりました！野良の人にも褒められたし、自分でもびっくりしました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm13.png" width="349" height="124" alt="DM のスクショ：お久しぶりです感度コーチング受けてから毎日練習してやっとマスター踏めました。本当にありがとうございました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">ダイヤ</figcaption><img src="img/dm/dm14.png" width="349" height="98" alt="DM のスクショ：味方運もありますけど、教えて貰ったことを意識しながらやったりして、初ダイヤ行けました！" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">当て感</figcaption><img src="img/dm/dm15.png" width="349" height="80" alt="DM のスクショ：お疲れ様です！マジでこんなに当たるようになるとは思ってなかったですwww" loading="lazy"></figure><figure class="dm-shot"><figcaption class="dm-tag">マスター</figcaption><img src="img/dm/dm16.png" width="349" height="124" alt="DM のスクショ：お久しぶりです！今シーズンもマスター踏めました！4日間で！こんなスピード初めてです！ありがとうございます！" loading="lazy"></figure></div>
+  <p class="note">実際にいただいた DM の画面です。お名前とアイコンが写らないように、その1通だけを写しています。</p>
+  </div>
 </div></section>
 
 <section class="sec alt" data-chap="実績"><div class="w">
