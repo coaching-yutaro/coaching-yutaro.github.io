@@ -68,53 +68,63 @@ function slotsText(sel, note) {
   return lines.join('\n');
 }
 
+// 本人「a がいいね」（2026-12-16）→ 98マスの表をやめて、日付を1つ選ぶと、その日の時間だけが大きなボタンで出る形（予約サイトと同じ）。
+// フォームに届く文（slotsText）は前と同じ「12/19(土)　13時・14時」の一覧
+const BANDS = [['昼', '10〜15時', [10, 11, 12, 13, 14, 15]], ['夕方', '16〜18時', [16, 17, 18]], ['夜', '19〜23時', [19, 20, 21, 22, 23]]];
+
 function renderSlots(q, help, err) {
   const sel = new Set(Array.isArray(answers.__slots) ? answers.__slots : []);
   let note = typeof answers.__slotNote === 'string' ? answers.__slotNote : '';
-  let week = 0;
+  const hoursOf = (d) => HOURS.filter((hh) => sel.has(`${dayKey(d)}|${hh}`));
+  let cur = Math.max(0, DAYS.findIndex((d) => hoursOf(d).length > 0));
+  let focusKey = null; // 押したボタンに、描き直したあともカーソルを戻す
   const box = h('div', { class: 'field slots', 'data-entry': q.entry });
+  const days = h('div', { class: 'slot-days', role: 'group', 'aria-label': '日付' });
+  const times = h('div', { class: 'slot-times' });
   const sum = h('p', { class: 'slot-sum', 'aria-live': 'polite' });
-  const range = h('span', { class: 'slot-range' });
-  const table = h('table', { class: 'slot-table' });
-  const prev = h('button', { type: 'button', class: 'slot-nav-btn', text: '◀ 前の週' });
-  const next = h('button', { type: 'button', class: 'slot-nav-btn', text: '次の週 ▶' });
+  const picked = h('div', { class: 'slot-picked' });
   const update = () => {
     answers.__slots = [...sel];
     answers.__slotNote = note;
     setAnswer(q, slotsText(sel, note), box);
-    sum.textContent = sel.size ? `選んだ時間：${sel.size}つ` : 'まだ選んでいません';
   };
   const draw = () => {
-    const days = DAYS.slice(week * 7, week * 7 + 7);
-    range.textContent = `${dayKey(days[0])}〜${dayKey(days[days.length - 1])}`;
-    prev.disabled = week === 0; next.disabled = week === 1;
-    table.replaceChildren(
-      h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'slot-corner', text: '時間' }),
-        days.map((d) => h('th', { scope: 'col', class: d.getDay() === 0 ? 'sun' : d.getDay() === 6 ? 'sat' : null }, h('span', { text: dayKey(d) }), h('b', { text: WD[d.getDay()] }))))),
-      h('tbody', {}, HOURS.map((hh) => h('tr', {}, h('th', { scope: 'row', text: `${hh}:00` }),
-        days.map((d) => {
+    days.replaceChildren(...DAYS.map((d, i) => {
+      const n = hoursOf(d).length;
+      return h('button', { type: 'button', class: 'slot-day' + (d.getDay() === 6 ? ' sat' : d.getDay() === 0 ? ' sun' : ''), 'data-k': `day${i}`, 'aria-pressed': i === cur ? 'true' : 'false', 'aria-label': `${dayLabel(d)}${n ? `（${n}つ選択）` : ''}`, onclick: () => { cur = i; focusKey = `day${i}`; draw(); } },
+        h('span', { class: 'd', text: dayKey(d) }), h('span', { class: 'w', text: WD[d.getDay()] }), n ? h('span', { class: 'c', text: String(n) }) : null);
+    }));
+    const d = DAYS[cur];
+    const n = hoursOf(d).length;
+    times.replaceChildren(
+      h('div', { class: 'slot-head' },
+        h('span', { text: `${dayLabel(d)} の都合のいい時間` }),
+        h('button', { type: 'button', class: 'slot-all', 'data-k': 'all', text: n ? 'この日を全部はずす' : 'この日は全部OK', onclick: () => { HOURS.forEach((hh) => { const k = `${dayKey(d)}|${hh}`; if (n) sel.delete(k); else sel.add(k); }); focusKey = 'all'; update(); draw(); } })),
+      ...BANDS.map(([name, span, hs]) => h('div', { class: 'slot-band' },
+        h('span', { class: 'slot-band-h', text: `${name}（${span}）` }),
+        h('div', { class: 'slot-chips' }, hs.map((hh) => {
           const k = `${dayKey(d)}|${hh}`;
-          const b = h('button', { type: 'button', class: 'slot', 'aria-pressed': sel.has(k) ? 'true' : 'false', 'aria-label': `${dayLabel(d)} ${hh}時` });
-          b.addEventListener('click', () => { if (sel.has(k)) sel.delete(k); else sel.add(k); b.setAttribute('aria-pressed', sel.has(k) ? 'true' : 'false'); update(); });
-          return h('td', {}, b);
+          return h('button', { type: 'button', class: 'slot', 'data-k': k, 'aria-pressed': sel.has(k) ? 'true' : 'false', 'aria-label': `${dayLabel(d)} ${hh}時`, text: `${hh}:00`, onclick: () => { if (sel.has(k)) sel.delete(k); else sel.add(k); focusKey = k; update(); draw(); } });
         })))));
+    sum.textContent = sel.size ? `選んだ時間：${sel.size}つ` : 'まだ選んでいません';
+    picked.replaceChildren(...DAYS.filter((dd) => hoursOf(dd).length).map((dd) => {
+      const hs = hoursOf(dd);
+      return h('span', { class: 'slot-pill' }, `${dayLabel(dd)}　${hs.map((x) => x + '時').join('・')}`,
+        h('button', { type: 'button', 'aria-label': `${dayLabel(dd)} をはずす`, text: '×', onclick: () => { hs.forEach((hh) => sel.delete(`${dayKey(dd)}|${hh}`)); update(); draw(); } }));
+    }));
+    if (focusKey) { const el = box.querySelector(`[data-k="${focusKey}"]`); if (el) el.focus({ preventScroll: true }); focusKey = null; }
   };
-  prev.addEventListener('click', () => { week = 0; draw(); });
-  next.addEventListener('click', () => { week = 1; draw(); });
   const noteId = `q-${q.entry}-note`;
   const noteInput = h('input', { type: 'text', id: noteId, placeholder: '例：水曜日ならいつでも大丈夫です', autocomplete: 'off' });
   noteInput.value = note;
   noteInput.addEventListener('input', () => { note = noteInput.value; update(); });
   box.append(
     h('span', { class: 'label' }, titleNodes(q)),
-    h('span', { class: 'help', text: 'コーチングを始められる時間を、すべてタップして ○ にしてください。いただいた中から日程を決めて、DM でご連絡します。' }),
-    h('div', { class: 'slot-nav' }, prev, range, next),
-    h('div', { class: 'slot-wrap' }, table),
-    sum,
+    h('span', { class: 'help', text: '日付を選んでから、コーチングを始められる時間をすべてタップしてください。いただいた中から日程を決めて、DM でご連絡します。' }),
+    days, times, sum, picked,
     h('label', { class: 'slot-note', for: noteId }, h('span', { text: 'ほかに伝えたいこと（なくても大丈夫です）' }), noteInput),
     err);
   draw();
-  sum.textContent = sel.size ? `選んだ時間：${sel.size}つ` : 'まだ選んでいません';
   return box;
 }
 

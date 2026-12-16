@@ -18,24 +18,31 @@
 .done h3 { margin: 0 0 8px; font-size: 19px; }
 .done p { margin: 0; line-height: 1.8; text-align: left; }
 /* 希望の日時：表から ○ で選ぶ */
-.slots .slot-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 8px; font-size: 14px; font-weight: 700; }
-.slots .slot-nav-btn { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 1px solid var(--line, #dcdfe4); color: var(--ink); padding: 6px 10px; cursor: pointer; }
-.slots .slot-nav-btn:disabled { opacity: .35; cursor: default; }
-.slots .slot-wrap { overflow-x: auto; }
-.slot-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; text-align: center; }
-.slot-table th, .slot-table td { border: 1px solid var(--line, #dcdfe4); padding: 0; }
-.slot-table thead th { padding: 4px 0; font-weight: 700; line-height: 1.3; background: #fafafa; }
-.slot-table thead th span { display: block; font-size: 11px; }
-.slot-table thead th b { display: block; font-size: 12px; }
-.slot-table thead th.sat { color: #1f5fbf; }
-.slot-table thead th.sun { color: #c3122f; }
-.slot-table .slot-corner { width: 3.4em; font-size: 10px; color: var(--sub); }
-.slot-table tbody th { font-weight: 400; color: var(--sub); font-size: 11px; background: #fafafa; }
-.slot-table .slot { display: block; width: 100%; height: 34px; border: 0; background: #fff; cursor: pointer; font: inherit; font-size: 16px; color: #c8ccd3; }
-.slot-table .slot::before { content: "－"; }
-.slot-table .slot[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, #fff); color: var(--accent); font-weight: 700; }
-.slot-table .slot[aria-pressed="true"]::before { content: "○"; }
-.slots .slot-sum { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--accent); }
+/* 希望の日時（本人「a がいいね」2026-12-16）：日付カードを横に並べ、選んだ日の時間を大きなボタンで出す */
+/* 横に流れる日付カードに、欄の幅が押し広げられないようにする */
+#form-root, #form-root form, #form-root .field { min-width: 0; max-width: 100%; }
+.slots .slot-days { max-width: 100%; display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 8px; margin-top: 6px; scrollbar-width: none; }
+.slots .slot-days::-webkit-scrollbar { display: none; }
+.slots .slot-day { flex: 0 0 56px; position: relative; border: 1px solid var(--line, #dcdfe4); background: #fff; color: var(--ink); padding: 8px 0 6px; text-align: center; cursor: pointer; font: inherit; line-height: 1.2; }
+.slots .slot-day .d { display: block; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slots .slot-day .w { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
+.slots .slot-day.sat .w { color: #1f5fbf; }
+.slots .slot-day.sun .w { color: #c3122f; }
+.slots .slot-day .c { position: absolute; top: -7px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; line-height: 18px; padding: 0 5px; font-weight: 700; }
+.slots .slot-day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.slots .slot-day[aria-pressed="true"] .w { color: #fff; }
+.slots .slot-times { display: grid; gap: 10px; margin-top: 6px; }
+.slots .slot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); }
+.slots .slot-all { font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; }
+.slots .slot-band { display: grid; gap: 6px; }
+.slots .slot-band-h { font-size: 12px; color: var(--sub); }
+.slots .slot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.slots .slot { min-width: 58px; padding: 10px 8px; border: 1px solid var(--line, #dcdfe4); background: #fff; color: var(--ink); cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.slots .slot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.slots .slot-picked { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.slots .slot-pill { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--accent) 9%, #fff); padding: 4px 4px 4px 10px; font-size: 13px; }
+.slots .slot-pill button { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; padding: 0 6px; cursor: pointer; }
+.slots .slot-sum { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--accent); }
 .slots .slot-note { display: block; margin-top: 10px; font-weight: 400; }
 .slots .slot-note span { display: block; font-size: 13px; color: var(--sub); margin-bottom: 4px; }
 /* X の ID：スクショから読み取る */
