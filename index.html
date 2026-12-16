@@ -49,6 +49,22 @@ body{background:var(--bg);color:var(--ink);font-family:var(--g);font-size:15px;l
 /* 大きな一言のすぐ下の文（本人 2026-12-17） */
 .hero-note{margin:22px 0 0;font-size:15.5px;line-height:1.95;color:var(--ink)}
 .hero-note b{display:block;margin-top:6px;font-weight:700;font-size:17px}
+/* 心理学の直しの見本（2026-12-17）：content に hero.voice・hero.speed・refundBadge があるときだけ出る */
+.hero-voice{margin:22px 0 0;padding:14px 16px;border-left:3px solid var(--goldc,var(--red));background:var(--bg2)}
+.hero-voice small{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px}
+.hero-voice p{margin:0;font-size:15px;line-height:1.85}
+.hero-voice p strong{font-weight:700}
+.hero-voice cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--sub)}
+.hero-voice cite a{color:inherit}
+.refund-badge{margin:14px 0 0;padding:12px 14px;border:1px solid var(--goldc,var(--red));text-align:center;font-weight:700;font-size:15.5px;letter-spacing:.04em}
+.refund-badge::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 2px 0;transform:rotate(45deg);background:var(--goldc,var(--red))}
+.speed{margin:22px 0 0}
+.speed>small{display:block;font-size:12px;color:var(--sub);margin-bottom:6px}
+.speed ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.speed li{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.speed li b{font-size:26px;font-weight:600;line-height:1.2;color:var(--goldc,var(--red))}
+.speed li span{font-size:16px;font-weight:700}
+.speed li em{flex-basis:100%;font-style:normal;font-size:12px;line-height:1.6;color:var(--sub)}
 .giant{margin:30px 0 0;display:flex;align-items:flex-end;gap:10px;border-top:1px solid var(--ink);padding-top:14px}
 .giant b{font-family:var(--num);font-weight:200;font-size:clamp(96px,30vw,150px);line-height:.82;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .giant span{font-size:13px;line-height:1.6;padding-bottom:6px}
@@ -64,6 +80,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--g);font-size:15px;l
 .rail>*{scroll-snap-align:start;flex:0 0 78%}
 .rail figure{margin:0;flex:0 0 auto}
 .rail img{height:200px;width:auto;max-width:none;background:var(--bg2)}
+.rail img[src*="img/dm/"]{height:auto;width:340px;max-width:80vw}
 .feat{margin:24px 0 0;border-top:3px solid var(--red)}
 .feat figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0}
 .feat figcaption span{font-size:12px;color:var(--sub)}
@@ -283,20 +300,23 @@ body{letter-spacing:.03em}
   <p class="q">その感度、どうやって決めましたか？</p>
   <h1>優先順位が<br>ちがうままでは、<br><b>プロのエイムは<br>手に入りません。</b></h1>
   <p class="hero-note">よく「同じ感度を使い続けるのが、一番エイムが良くなる」と思っている人がいますが、自分に合っていない感度や、弱い感度を使い続けても、強くはなりません。<b>これが、悲しい現実です。</b></p>
+  <blockquote class="hero-voice"><small>受けた人の感想</small><p>今まで受けたコーチングの中でビックリしたコーチングはないんだけどビックリしました。<strong>それ変更するの⁉️えぇぇぇ⁉️</strong>みたいな。</p><cite>@kokorobusaiku　2026.10　<a href="https://x.com/kokorobusaiku/status/2106548794330587594" target="_blank" rel="noopener">X で見る</a></cite></blockquote>
   <div class="tl"><p class="tl-1">その方法を、<span class="tl-0">0</span>から</p><p class="tl-2"><i>YutaRooon</i>のAPEX感度コーチング</p></div>
   <div class="giant"><b data-count="2000">2000</b><span>件↑<strong>コーチング実績</strong></span></div>
   <div class="sub3"><div><b>5,000<small>円</small></b><span>2時間のコーチング</span></div><div><b style="font-family:var(--g);font-weight:700;font-size:24px;line-height:1.4">多数輩出</b><span>マスター・プレデター</span></div></div>
+  <p class="refund-badge">エイムが良くならなければ、全額返金</p>
+  <div class="speed"><small>受けた人の、変わる早さ</small><ul><li><b>4時間で</b><span>プラチナⅡ → ダイヤ</span><em>「コーチングしてもらったおかげで4時間でプラチナⅡからダイヤまでいけました！」（お客さんの DM）</em></li><li><b>受けてすぐ</b><span>マスターへ</span><em>「初日のコーチング受けてからすぐにマスター上がれて」（@Lu5zKy さんの X の感想）</em></li></ul></div>
   <figure class="feat"><figcaption><span>コーチングを受けたあと</span><b>プレデター 387位</b></figcaption><img src="img/proof/predator_387.jpg" alt="受けたあと　プレデター387位"></figure>
 </div>
-<div class="rail" data-rail="p"><figure><img src="img/proof/dm_first_predator.jpg" alt="お客さんからの DM　初めてのプレデター" loading="lazy"><figcaption>お客さんからの DM　初めてのプレデター</figcaption></figure><figure><img src="img/proof/master_10142.jpg" alt="受けたあと　マスター10,142RP" loading="lazy"><figcaption>受けたあと　マスター10,142RP</figcaption></figure><figure><img src="img/proof/master_squad.jpg" alt="受けたあと　マスター到達" loading="lazy"><figcaption>受けたあと　マスター到達</figcaption></figure></div><div class="count"><span data-rail-n></span><i data-rail-bar="p"></i><span>横にスワイプ</span></div>
-<div class="w"><a class="cta" href="#apply"><span>コーチングを申し込む<small>申し込みは、このページの一番下のアンケートから</small></span><span aria-hidden="true">↓</span></a></div>
+<div class="rail" data-rail="p"><figure><img src="img/dm/dm02_s.jpg" alt="お客さんからの DM　4時間でプラチナⅡ → ダイヤ" loading="lazy"><figcaption>お客さんからの DM　4時間でプラチナⅡ → ダイヤ</figcaption></figure><figure><img src="img/proof/master_squad.jpg" alt="受けたあと　マスター到達" loading="lazy"><figcaption>受けたあと　マスター到達</figcaption></figure><figure><img src="img/proof/master_10142.jpg" alt="受けたあと　マスター10,142RP" loading="lazy"><figcaption>受けたあと　マスター10,142RP</figcaption></figure><figure><img src="img/proof/dm_first_predator.jpg" alt="お客さんからの DM　初めてのプレデター" loading="lazy"><figcaption>お客さんからの DM　初めてのプレデター</figcaption></figure></div><div class="count"><span data-rail-n></span><i data-rail-bar="p"></i><span>横にスワイプ</span></div>
+<div class="w"><a class="cta" href="#apply"><span>受けられるか、<br>2分のアンケートで確かめる<small>お金はかかりません。このページの一番下から</small></span><span aria-hidden="true">↓</span></a></div>
 </section>
 
 <section class="sec alt" data-chap="悩み"><div class="w">
   <h2>練習が足りないんじゃない。<br><b>感度が、あなたに合っていないだけ。</b></h2>
   <p class="lead">もし今のあなたが、ひとつでも当てはまるなら</p>
-  <div class="toggles"><button type="button" data-check aria-pressed="false"><span>まだ一度も、<b>マスターに行ったことがない</b></span><i class="sw" aria-hidden="true"></i></button><button type="button" data-check aria-pressed="false"><span>自分のエイムに、<b>自信がない</b></span><i class="sw" aria-hidden="true"></i></button><button type="button" data-check aria-pressed="false"><span>有名なコーチングを受けたのに、<b>良くならなかった</b></span><i class="sw" aria-hidden="true"></i></button></div>
-  <div class="meter" aria-live="polite"><strong data-check-n>0</strong><span>/ 3 当てはまる<br><span data-check-msg></span></span></div>
+  <div class="toggles"><button type="button" data-check aria-pressed="false"><span>先に撃ったのに、<b>撃ち負ける</b></span><i class="sw" aria-hidden="true"></i></button><button type="button" data-check aria-pressed="false"><span>プロの感度をまねしたのに、<b>当たらない</b></span><i class="sw" aria-hidden="true"></i></button><button type="button" data-check aria-pressed="false"><span>感度を変えすぎて、<b>どれが正しいか分からない</b></span><i class="sw" aria-hidden="true"></i></button><button type="button" data-check aria-pressed="false"><span>有名なコーチングを受けたのに、<b>良くならなかった</b></span><i class="sw" aria-hidden="true"></i></button></div>
+  <div class="meter" aria-live="polite"><strong data-check-n>0</strong><span>/ 4 当てはまる<br><span data-check-msg data-many="このまま練習しても、合わない感度のクセが強くなるだけかもしれません"></span></span></div>
 </div></section>
 
 <section class="sec story" data-chap="僕の話"><div class="w">
@@ -359,7 +379,7 @@ body{letter-spacing:.03em}
   <h2>2つから<b>選べます。</b></h2>
   <div class="course rec"><div class="top"><div class="p">5,000<small>円</small><em>2時間</em></div><span class="tag">おすすめ</span></div><div class="c">じっくり理解しつつ、神エイムを作る</div><ul><li>今の設定と撃ち方を見て、困っていることを聞きます</li><li>あなたの特性に合わせて感度を決め、実際に撃ちながら直します</li><li>どういう考え方で感度を変えたかも説明するので、そのあとは自分ひとりでも調整できます</li></ul></div>
   <div class="course"><div class="top"><div class="p">3,000<small>円</small><em>1時間</em></div><span class="tag">サクッと</span></div><div class="c">サクッと神エイムにしたい人に</div><ul><li>ADS（のぞきこみ）と腰うち、両方の感度をサクッと合わせます</li></ul></div>
-  <a class="cta" href="#apply"><span>コーチングを申し込む<small>申し込みは、このページの一番下のアンケートから</small></span><span aria-hidden="true">↓</span></a>
+  <a class="cta" href="#apply"><span>受けられるか、<br>2分のアンケートで確かめる<small>お金はかかりません。このページの一番下から</small></span><span aria-hidden="true">↓</span></a>
 </div></section>
 
 <section class="sec" data-chap="流れ"><div class="w">
@@ -378,7 +398,7 @@ body{letter-spacing:.03em}
 </div></section>
 
 <section class="sec" data-chap="申し込み" id="apply"><div class="w">
-  <h2>感度が合えば、<br>同じ練習でも、<br><b>当たり方が変わる。</b></h2>
+  <h2>合わない感度のまま、<br>次のシーズンも<br><b>同じランクで<br>終わりますか？</b></h2>
   <p class="lead">下のアンケートを送ってください。エイムを良くできると思った方に、@Coaching_yutaro から DM でご連絡します。</p>
   <!-- アンケートは form\app.js が作る（質問は form\questions.js・送り先は Google フォーム） -->
   <div id="form-root"><noscript><p>アンケートを出すには、JavaScript を有効にしてください。</p></noscript></div>
@@ -389,7 +409,7 @@ body{letter-spacing:.03em}
   <ul><li>コーチングの内容と、決めた感度を、外部に漏らすこと（SNS・動画・ほかの人への共有など）は禁止です。</li><li>コーチング中の録画・録音は、ご自身で見返すためなら大丈夫です。外部への公開はお控えください。</li><li>キャンセル料：当日のキャンセルは料金の100%、当日以外のキャンセルは料金の50%をいただきます。</li><li>チートなど、ゲームの決まりに反する方には、コーチングをお受けできません（コーチングの途中でも中止します）。</li><li>このコーチングは個人が行うもので、Electronic Arts・Respawn Entertainment とは関係ありません。「Apex Legends」は Electronic Arts Inc. の商標です。</li><li>料金や内容は、予告なく変わることがあります。</li><li>アンケートの答えは、コーチングのご連絡のためだけに使います。</li></ul>
 </div></section>
 <footer>Apex感度コーチング　PAD 専門</footer>
-<div class="dock" id="dock"><a class="btn" href="#apply">コーチングを申し込む</a></div>
+<div class="dock" id="dock"><a class="btn" href="#apply">受けられるか、2分のアンケートで確かめる</a></div>
 <script>
 (function(){
   var items=[].slice.call(document.querySelectorAll('[data-check]'));
@@ -397,7 +417,8 @@ body{letter-spacing:.03em}
   function upd(){
     var c=items.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;
     if(n) n.textContent=c;
-    if(msg) msg.textContent=c===0?'当てはまるものをタップしてください':(c===1?'ひとつでも当てはまるなら、感度の合わせ方を見直す価値があります':'当てはまるのが'+c+'つ。原因は、練習量ではなく感度かもしれません');
+    var many=msg&&msg.getAttribute('data-many');
+    if(msg) msg.textContent=c===0?'当てはまるものをタップしてください':(c===1?'ひとつでも当てはまるなら、感度の合わせ方を見直す価値があります':'当てはまるのが'+c+'つ。'+(many||'原因は、練習量ではなく感度かもしれません'));
     document.documentElement.style.setProperty('--checked',c);
   }
   items.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});});
