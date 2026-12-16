@@ -7,8 +7,13 @@ export const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSelPJ8smkgG
 
 export const QUESTIONS = [
   { entry: 275951407, type: 'text', title: 'X の ID', help: 'DM でご連絡します。@ のあとの名前を書くか、プロフィールのリンクを貼るか、下のボタンでプロフィールのスクショを選んでください。', placeholder: '@Coaching_yutaro', required: true },
-  { entry: 1483390426, type: 'radio', title: 'コース', required: true,
+  // 本人 2026-12-17「ここでお金が発生すると思ってしまう人がいそう」→ help を足した
+  { entry: 1483390426, type: 'radio', title: 'コース', help: 'ここで選んでも、お金はかかりません。', required: true,
     choices: ['2時間 5,000円（おすすめ）', '1時間 3,000円（サクッと）'] },
+  // 本人 2026-12-17「支払い方法を決める欄も欲しい」「その他を追加して、それが何か書いてもらう」「ボイスチャットを繋いでからでも可能と付け足して」
+  // Google フォームでは「記述（1行）・任意」（公開中のページから送っても止まらないように）。必須かどうかはページで見る（must）。届く文は「PayPay」「銀行振込」「その他：〇〇」
+  { entry: 581512147, type: 'text', title: 'お支払い方法', help: 'お支払いは、日程が決まってからの先払い、またはボイスチャットをつないでからでも大丈夫です。', required: false, must: true,
+    pay: ['PayPay', '銀行振込', 'その他'] },
   { entry: 881342497, type: 'list', title: '今のランク', required: true,
     choices: ['ルーキー', 'ブロンズ', 'シルバー', 'ゴールド', 'プラチナ', 'ダイヤ', 'マスター', 'プレデター', 'ランクはやっていない'] },
   { entry: 1359217674, type: 'list', title: '遊んでいる機種', required: true,

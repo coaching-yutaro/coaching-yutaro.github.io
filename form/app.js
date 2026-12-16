@@ -49,7 +49,7 @@ function showErr(box, msg) {
   box.querySelector('.err').textContent = msg;
 }
 function titleNodes(q) {
-  return [h('span', { text: q.title }), q.required ? h('span', { class: 'req', 'aria-hidden': 'true', text: '＊' }) : null];
+  return [h('span', { text: q.title }), (q.required || q.must) ? h('span', { class: 'req', 'aria-hidden': 'true', text: '＊' }) : null];
 }
 
 // ---------- 希望の日時：ホットペッパーのように、都合のよい時間を表から全部 ○ で選ぶ（本人 2026-12-15） ----------
@@ -182,6 +182,29 @@ function shotPicker(q, ctrl, box) {
   return h('div', { class: 'xshot' }, h('label', { class: 'xshot-btn', for: fid, text: 'プロフィールのスクショから読み取る' }), file, msg);
 }
 
+// お支払い方法：PayPay・銀行振込・その他（その他を選ぶと、何で払うかを書く欄が出る）。届く文は「PayPay」「銀行振込」「その他：〇〇」
+function renderPay(q, help, err, described) {
+  const id = `q-${q.entry}`;
+  const box = h('fieldset', { class: 'field pay', 'data-entry': q.entry, 'aria-describedby': described });
+  const saved = String(answers[q.entry] ?? '');
+  let picked = saved.startsWith('その他') ? 'その他' : saved;
+  const other = h('input', { type: 'text', id: `${id}-other`, class: 'pay-other', placeholder: '例：Amazon ギフト券', autocomplete: 'off', 'aria-label': 'その他の支払い方法' });
+  other.value = saved.startsWith('その他：') ? saved.slice(4) : '';
+  const value = () => (picked === 'その他' ? `その他：${other.value.trim()}` : picked);
+  const sync = () => { other.hidden = picked !== 'その他'; setAnswer(q, value(), box); };
+  box.append(h('legend', { class: 'label' }, titleNodes(q)));
+  if (help) box.append(help);
+  q.pay.forEach((c, n) => {
+    const input = h('input', { type: 'radio', name: id, id: `${id}-${n}`, value: c, checked: picked === c });
+    input.addEventListener('change', () => { picked = c; sync(); if (c === 'その他') other.focus(); });
+    box.append(h('label', { class: 'choice', for: input.id }, input, h('span', { text: c })));
+  });
+  other.addEventListener('input', () => setAnswer(q, value(), box));
+  other.hidden = picked !== 'その他';
+  box.append(other, err);
+  return box;
+}
+
 function renderQuestion(q) {
   const id = `q-${q.entry}`;
   const errId = `err-${q.entry}`;
@@ -192,6 +215,7 @@ function renderQuestion(q) {
   const described = [help ? helpId : null, errId].filter(Boolean).join(' ');
 
   if (q.title === '希望の日時') return renderSlots(q, help, err);
+  if (q.pay) return renderPay(q, help, err, described);
 
   if (q.type === 'text' || q.type === 'para' || q.type === 'list') {
     const box = h('div', { class: 'field', 'data-entry': q.entry });

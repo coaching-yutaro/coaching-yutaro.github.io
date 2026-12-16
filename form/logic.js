@@ -3,6 +3,7 @@ import { QUESTIONS } from './questions.js';
 
 export const REQUIRED_MSG = 'この質問は回答必須です';
 export const XID_MSG = 'X の ID の形がちがうようです。@ のあとの英数字を書いてください（例：@Coaching_yutaro）';
+export const PAY_OTHER_MSG = '「その他」の支払い方法を書いてください（例：Amazon ギフト券）';
 
 const XID_TITLE = 'X の ID';
 
@@ -29,8 +30,9 @@ export function validate(answers) {
   const errs = {};
   for (const q of QUESTIONS) {
     const v = answers[q.entry];
-    if (q.required && isEmpty(v)) errs[q.entry] = REQUIRED_MSG;
+    if ((q.required || q.must) && isEmpty(v)) errs[q.entry] = REQUIRED_MSG;
     else if (q.title === XID_TITLE && !isEmpty(v) && !isXId(normalizeXId(v))) errs[q.entry] = XID_MSG;
+    else if (q.pay && /^その他：?\s*$/.test(String(v ?? '').trim())) errs[q.entry] = PAY_OTHER_MSG;
   }
   return errs;
 }

@@ -18,6 +18,10 @@
 .done h3 { margin: 0 0 8px; font-size: 19px; }
 .done p { margin: 0; line-height: 1.8; text-align: left; }
 /* 希望の日時：表から ○ で選ぶ */
+/* お支払い方法：「その他」を選んだときだけ、書く欄を出す（本人 2026-12-17） */
+#form-root .pay .pay-other { display: block; width: 100%; margin-top: 8px; }
+#form-root .pay .pay-other[hidden] { display: none; }
+
 /* 希望の日時（本人「a がいいね」2026-12-16）：日付カードを横に並べ、選んだ日の時間を大きなボタンで出す */
 /* 横に流れる日付カードに、欄の幅が押し広げられないようにする */
 #form-root, #form-root form, #form-root .field { min-width: 0; max-width: 100%; }

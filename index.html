@@ -197,6 +197,10 @@ a.rv{text-decoration:none;color:inherit}
 .k-agree{margin-top:4px}
 .btn{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--red);padding:16px;text-align:center;text-decoration:none}
 .after{font-size:12.5px;color:var(--sub);margin-top:12px}
+/* 免責事項（ページのいちばん下・本人 2026-12-17）：章には数えない。小さい字で */
+.disc{padding:34px 0 30px;border-top:1px solid var(--line);background:var(--bg2)}
+.disc h2{font-size:15px;font-weight:700;margin:0 0 12px;letter-spacing:.06em}
+.disc ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:8px;font-size:12.5px;line-height:1.8;color:var(--sub)}
 footer{padding:30px 20px 120px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);text-align:center}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
 .dock.on{transform:none}
@@ -360,7 +364,7 @@ body{letter-spacing:.03em}
 
 <section class="sec" data-chap="流れ"><div class="w">
   <h2>申し込みの<b>流れ</b></h2>
-  <ol class="flow"><li><div><b>一番下のアンケートを送る</b><p>X の ID・今のランク・今の感度で上手くいっていないところ・希望の日時などを書いてください。2分くらいで終わります。</p></div></li><li><div><b>DM が届く</b><p>アンケートを見て、エイムを良くできると思った方に、@Coaching_yutaro から DM を送ります。DM が届かない場合は、今回はお受けできなかったということになります。</p></div></li><li><div><b>日程を決めて、先にお支払い</b><p>コーチングの前に、PayPay か銀行振込でお支払いください。</p></div></li><li><div><b>コーチング</b><p>PS のパーティーの画面共有・YouTube・Discord のどれかでつないで、あなたに合う感度を決めます。</p></div></li></ol>
+  <ol class="flow"><li><div><b>一番下のアンケートを送る</b><p>X の ID・今のランク・今の感度で上手くいっていないところ・希望の日時などを書いてください。2分くらいで終わります。</p></div></li><li><div><b>DM が届く</b><p>アンケートを見て、エイムを良くできると思った方に、@Coaching_yutaro から DM を送ります。DM が届かない場合は、今回はお受けできなかったということになります。</p></div></li><li><div><b>日程を決めて、お支払い</b><p>日程が決まったら、先にお支払いください（PayPay・銀行振込など）。ボイスチャットをつないでからのお支払いでも大丈夫です。</p></div></li><li><div><b>コーチング</b><p>PS のパーティーの画面共有・YouTube・Discord のどれかでつないで、あなたに合う感度を決めます。</p></div></li></ol>
 </div></section>
 
 <section class="sec alt faq" data-chap="質問"><div class="w">
@@ -379,6 +383,10 @@ body{letter-spacing:.03em}
   <!-- アンケートは form\app.js が作る（質問は form\questions.js・送り先は Google フォーム） -->
   <div id="form-root"><noscript><p>アンケートを出すには、JavaScript を有効にしてください。</p></noscript></div>
   <p class="after">送ったあと、エイムを良くできると思った方に DM でご連絡します。DM が届かない場合は、今回はお受けできなかったということになります。</p>
+</div></section>
+<section class="disc" aria-labelledby="disc-h"><div class="w">
+  <h2 id="disc-h">免責事項</h2>
+  <ul><li>コーチングの内容と、決めた感度を、外部に漏らすこと（SNS・動画・ほかの人への共有など）は禁止です。</li><li>コーチング中の録画・録音は、ご自身で見返すためなら大丈夫です。外部への公開はお控えください。</li><li>キャンセル料：当日のキャンセルは料金の100%、当日以外のキャンセルは料金の50%をいただきます。</li><li>チートなど、ゲームの決まりに反する方には、コーチングをお受けできません（コーチングの途中でも中止します）。</li><li>このコーチングは個人が行うもので、Electronic Arts・Respawn Entertainment とは関係ありません。「Apex Legends」は Electronic Arts Inc. の商標です。</li><li>料金や内容は、予告なく変わることがあります。</li><li>アンケートの答えは、コーチングのご連絡のためだけに使います。</li></ul>
 </div></section>
 <footer>Apex感度コーチング　PAD 専門</footer>
 <div class="dock" id="dock"><a class="btn" href="#apply">コーチングを申し込む</a></div>
