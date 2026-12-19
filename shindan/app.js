@@ -67,18 +67,18 @@ function render(moved) {
 
 // ---------- 最初の画面 ----------
 function start() {
-  const title = h(H1, { class: 'sd-title', 'data-focus': true, tabindex: '-1' }, 'あなたの今の', h('br'), h('b', { text: 'エイムの状態' }), 'が', h('br'), 'わかります');
+  const title = h(H1, { class: 'sd-title', 'data-focus': true, tabindex: '-1' }, 'あなたの今の', h('br'), h('b', { text: 'AIMの状態' }), 'が', h('br'), 'わかります');
   const go1 = () => { state = fresh(); go('q', 0); };
   if (EMBED) {
     return h('section', { class: 'sd-st' },
-      h('p', { class: 'sd-eb', text: 'エイムかんたん診断' }),
+      h('p', { class: 'sd-eb', text: 'AIMかんたん診断' }),
       title,
       h('p', { class: 'sd-inline', text: `${N}の質問に答えるだけ・約2分・無料・登録なし` }),
       h('button', { class: 'sd-btn', type: 'button', onclick: go1 }, '診断をはじめる'),
       h('p', { class: 'sd-note', text: 'かんたん診断（目安）です。PAD の人向け。' }));
   }
   return h('section', { class: 'sd-st' },
-    h('p', { class: 'sd-eb', text: 'エイムかんたん診断' }),
+    h('p', { class: 'sd-eb', text: 'AIMかんたん診断' }),
     title,
     h('ul', { class: 'sd-facts' },
       h('li', { text: `${N}の質問に答えるだけ` }),
@@ -193,7 +193,7 @@ async function makeImage(r) {
   try {
     await Promise.all([
       document.fonts.load(`600 100px "Shippori Mincho B1"`, r.name + r.head + 'あなたは'),
-      document.fonts.load(`700 30px "Zen Kaku Gothic Antique"`, 'エイムかんたん診断' + brand),
+      document.fonts.load(`700 30px "Zen Kaku Gothic Antique"`, 'AIMかんたん診断' + brand),
       document.fonts.load(`400 26px "Zen Kaku Gothic Antique"`, brand + 'あなたは'),
     ]);
   } catch (e) { /* 字が読めなくても、ふつうの字で作る */ }
@@ -205,7 +205,7 @@ async function makeImage(r) {
   ctx.strokeStyle = '#a8873f'; ctx.lineWidth = 2; ctx.strokeRect(40, 40, W - 80, H - 80);
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#8c2f2c'; ctx.font = `700 30px ${F_G}`;
-  ctx.fillText('エイムかんたん診断', 90, 122);
+  ctx.fillText('AIMかんたん診断', 90, 122);
   ctx.fillStyle = '#756e66'; ctx.font = `400 30px ${F_G}`;
   ctx.fillText('あなたは', 90, 212);
   ctx.fillStyle = '#8c2f2c'; ctx.font = `600 100px ${F_M}`;
@@ -219,7 +219,7 @@ async function makeImage(r) {
   ctx.fillStyle = '#756e66'; ctx.font = `400 26px ${F_G}`;
   ctx.fillText(brand, 90, 596);
   const blob = await new Promise((ok, ng) => c.toBlob((b) => (b ? ok(b) : ng(new Error('画像を作れませんでした'))), 'image/png'));
-  return new File([blob], `エイム診断_${r.name}.png`, { type: 'image/png' });
+  return new File([blob], `AIM診断_${r.name}.png`, { type: 'image/png' });
 }
 
 async function saveImage(r, msg) {
