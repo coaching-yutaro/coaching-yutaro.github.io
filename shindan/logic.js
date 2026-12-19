@@ -20,7 +20,7 @@ export function resultType(answers) {
   return best.length === 1 ? best[0] : 'D';
 }
 
-// タイプごとの満点（10問それぞれで、そのタイプにいちばん多く入る答えの点の合計）
+// タイプごとの満点（11問それぞれで、そのタイプにいちばん多く入る答えの点の合計）
 export function maxScores() {
   const m = Object.fromEntries(TYPES.map((t) => [t, 0]));
   for (const q of QUESTIONS) for (const t of TYPES) m[t] += Math.max(0, ...q.c.map((c) => c[1][t] || 0));
