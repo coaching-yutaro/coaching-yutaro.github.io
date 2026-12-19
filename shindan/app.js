@@ -1,10 +1,15 @@
 // エイムかんたん診断の動き：最初の画面 → 10問（押すと次へ）→ 結果（画像を保存・X にポスト・もう一度）
+// 2つの場所で使う（2026-12-19）
+//   診断ページ（shindan\index.html）… <main id="app"> に出す
+//   募集ページの最初の画面（index.html）… <div id="shindan-root"> に出す（本人「最初の画面に入れる」）。ページは移らない
+// 部品の名前はすべて sd- から始める（募集ページの .btn などとぶつからないように）。見た目は sd.css
 import { QUESTIONS, RESULTS, COMMON } from './data.js';
 import { resultType } from './logic.js';
 
-const STORE = 'kando-shindan-v1';
+const root = document.getElementById('shindan-root') || document.getElementById('app');
+const EMBED = root.id === 'shindan-root';
+const STORE = EMBED ? 'kando-shindan-home-v1' : 'kando-shindan-v1';
 const N = QUESTIONS.length;
-const app = document.getElementById('app');
 let state = load();
 let busy = false;
 let imgFile = null; // 結果の画像（結果の画面を出したときに先に作っておく。iPhone は押した直後でないと保存の画面が出ないため）
@@ -32,6 +37,9 @@ function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null) el.append(kid);
   return el;
 }
+// 見出しの大きさ：診断ページでは h1、募集ページの中では h2（ページの h1 は別にあるため）
+const H1 = EMBED ? 'h2' : 'h1';
+const H2 = EMBED ? 'h3' : 'h2';
 
 function go(step, i = state.i) {
   state.step = step;
@@ -43,26 +51,41 @@ function go(step, i = state.i) {
 function render(moved) {
   busy = false;
   const view = state.step === 'q' ? question() : state.step === 'result' ? result() : start();
-  app.replaceChildren(view);
-  if (moved) {
-    window.scrollTo(0, 0);
-    const t = view.querySelector('[data-focus]');
-    if (t) t.focus({ preventScroll: true });
-  }
+  root.replaceChildren(view);
+  if (!moved) return;
+  // 診断ページは一番上へ。募集ページの中では、診断の枠の頭へ（上のバーの下に来るように sd.css の scroll-margin-top で合わせる）
+  // なめらかなスクロール（募集ページの scroll-behavior:smooth）は途中で止まることがあるので、一瞬で動かす
+  const html = document.documentElement;
+  const keepBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  if (EMBED) root.scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+  html.style.scrollBehavior = keepBehavior;
+  const t = view.querySelector('[data-focus]');
+  if (t) t.focus({ preventScroll: true });
 }
 
 // ---------- 最初の画面 ----------
 function start() {
-  const h1 = h('h1', { 'data-focus': true, tabindex: '-1' }, 'あなたの今の', h('br'), h('b', { text: 'エイムの状態' }), 'が', h('br'), 'わかります');
-  return h('section', { class: 'st' },
-    h('p', { class: 'eb', text: 'エイムかんたん診断' }),
-    h1,
-    h('ul', { class: 'facts' },
+  const title = h(H1, { class: 'sd-title', 'data-focus': true, tabindex: '-1' }, 'あなたの今の', h('br'), h('b', { text: 'エイムの状態' }), 'が', h('br'), 'わかります');
+  const go1 = () => { state = fresh(); go('q', 0); };
+  if (EMBED) {
+    return h('section', { class: 'sd-st' },
+      h('p', { class: 'sd-eb', text: 'エイムかんたん診断' }),
+      title,
+      h('p', { class: 'sd-inline', text: `${N}の質問に答えるだけ・約2分・無料・登録なし` }),
+      h('button', { class: 'sd-btn', type: 'button', onclick: go1 }, '診断をはじめる'),
+      h('p', { class: 'sd-note', text: 'かんたん診断（目安）です。PAD の人向け。' }));
+  }
+  return h('section', { class: 'sd-st' },
+    h('p', { class: 'sd-eb', text: 'エイムかんたん診断' }),
+    title,
+    h('ul', { class: 'sd-facts' },
       h('li', { text: `${N}の質問に答えるだけ` }),
       h('li', { text: '約2分・無料・登録なし' }),
       h('li', { text: 'PAD の人向け' })),
-    h('button', { class: 'btn', type: 'button', onclick: () => { state = fresh(); go('q', 0); } }, '診断をはじめる'),
-    h('p', { class: 'note', text: 'かんたん診断（目安）です。' }));
+    h('button', { class: 'sd-btn', type: 'button', onclick: go1 }, '診断をはじめる'),
+    h('p', { class: 'sd-note', text: 'かんたん診断（目安）です。' }));
 }
 
 // ---------- 質問 ----------
@@ -72,15 +95,15 @@ function question() {
   const bar = h('u');
   bar.style.width = `${(i / N) * 100}%`;
   const buttons = q.c.map(([label], k) => h('button', {
-    class: 'opt', type: 'button', 'aria-pressed': String(state.answers[i] === k),
+    class: 'sd-opt', type: 'button', 'aria-pressed': String(state.answers[i] === k),
     onclick: (e) => pick(k, e.currentTarget),
   }, label));
-  return h('section', { class: 'qz' },
-    h('div', { class: 'prog', 'aria-label': `${N}問中 ${i + 1}問目` },
+  return h('section', { class: 'sd-qz' },
+    h('div', { class: 'sd-prog', 'aria-label': `${N}問中 ${i + 1}問目` },
       h('span', {}, 'Q', h('b', { text: String(i + 1) }), ` / ${N}`), h('i', {}, bar)),
-    h('h2', { 'data-focus': true, tabindex: '-1', text: q.q }),
-    h('div', { class: 'opts', role: 'group', 'aria-label': q.q }, buttons),
-    h('button', { class: 'back', type: 'button', onclick: back }, '← 戻る'));
+    h(H2, { class: 'sd-q', 'data-focus': true, tabindex: '-1', text: q.q }),
+    h('div', { class: 'sd-opts', role: 'group', 'aria-label': q.q }, buttons),
+    h('button', { class: 'sd-back', type: 'button', onclick: back }, '← 戻る'));
 }
 
 function pick(k, btn) {
@@ -88,8 +111,8 @@ function pick(k, btn) {
   busy = true;
   state.answers[state.i] = k;
   save();
-  for (const b of app.querySelectorAll('.opt')) b.setAttribute('aria-pressed', String(b === btn));
-  const bar = app.querySelector('.prog u');
+  for (const b of root.querySelectorAll('.sd-opt')) b.setAttribute('aria-pressed', String(b === btn));
+  const bar = root.querySelector('.sd-prog u');
   if (bar) bar.style.width = `${((state.i + 1) / N) * 100}%`;
   // 押した所が光ったのが見えるように、少しだけ待ってから次へ
   setTimeout(() => (state.i + 1 < N ? go('q', state.i + 1) : go('result')), 260);
@@ -102,12 +125,13 @@ function back() {
 }
 
 // ---------- 結果 ----------
-function pageUrl() { return location.origin + location.pathname; }
+// X に出すリンクは、どちらで答えても診断ページ（カード画像が診断用）
+function shareUrl() { return EMBED ? new URL('shindan/', location.href).href.split('#')[0] : location.origin + location.pathname; }
 
 // 「1対1」「1目盛り」「1か所」などが2行に分かれないようにする
 const KEEP = /(\d+対\d+|\d+目盛り|\d+か所|\d+週間|\d+時間)/;
 function keep(text) {
-  return text.split(KEEP).filter(Boolean).map((t) => (new RegExp(`^${KEEP.source}$`).test(t) ? h('span', { class: 'nw', text: t }) : t));
+  return text.split(KEEP).filter(Boolean).map((t) => (new RegExp(`^${KEEP.source}$`).test(t) ? h('span', { class: 'sd-nw', text: t }) : t));
 }
 // 見出しは「。」で行を分ける（「感度は合っています。」／「でも、…」）
 function sentences(text) {
@@ -122,24 +146,25 @@ function result() {
   imgFile = null;
   makeImage(r).then((f) => { imgFile = f; }).catch(() => { imgFile = null; });
 
-  const msg = h('p', { class: 'saved', role: 'status' });
-  const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(COMMON.share(r.name))}&url=${encodeURIComponent(pageUrl())}`;
-  return h('section', { class: 'rs', 'data-type': type },
-    h('p', { class: 'you', text: 'あなたは' }),
-    h('h1', { 'data-focus': true, tabindex: '-1', text: r.name }),
-    h('p', { class: 'head' }, ...sentences(r.head)),
-    h('p', { class: 'body', text: r.body }),
-    h('div', { class: 'box' }, h('h2', { text: '自分でできること' }), h('p', {}, ...keep(r.self))),
-    h('div', { class: 'box' }, h('h2', { text: 'コーチングでは' }), h('p', {}, ...keep(r.coach))),
-    h('div', { class: 'common' },
-      h('p', { class: 'note', text: COMMON.note }),
-      h('p', { class: 'offer' }, ...keep(COMMON.offer)),
-      h('p', { class: 'price', text: COMMON.price }),
-      h('a', { class: 'btn', href: COMMON.ctaHref }, COMMON.cta, h('small', { text: 'お金はかかりません' })),
-      h('div', { class: 'acts' },
-        h('button', { class: 'btn line', type: 'button', onclick: () => saveImage(r, msg) }, '画像を保存'),
-        h('a', { class: 'btn line', href: xUrl, target: '_blank', rel: 'noopener' }, 'X にポストする'),
-        h('button', { class: 'btn line again', type: 'button', onclick: () => { state = fresh(); go('start', 0); } }, 'もう一度')),
+  const msg = h('p', { class: 'sd-saved', role: 'status' });
+  const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(COMMON.share(r.name))}&url=${encodeURIComponent(shareUrl())}`;
+  return h('section', { class: 'sd-rs', 'data-type': type },
+    h('p', { class: 'sd-you', text: 'あなたは' }),
+    h(H1, { class: 'sd-name', 'data-focus': true, tabindex: '-1', text: r.name }),
+    h('p', { class: 'sd-head' }, ...sentences(r.head)),
+    h('p', { class: 'sd-body', text: r.body }),
+    h('div', { class: 'sd-box' }, h(H2, { text: '自分でできること' }), h('p', {}, ...keep(r.self))),
+    h('div', { class: 'sd-box' }, h(H2, { text: 'コーチングでは' }), h('p', {}, ...keep(r.coach))),
+    h('div', { class: 'sd-common' },
+      h('p', { class: 'sd-note', text: COMMON.note }),
+      h('p', { class: 'sd-offer' }, ...keep(COMMON.offer)),
+      h('p', { class: 'sd-price', text: COMMON.price }),
+      // 「受けられるか、」で行を分ける（枠がせまいと「へ」だけが次の行に落ちるため）
+      h('a', { class: 'sd-btn', href: EMBED ? '#apply' : COMMON.ctaHref }, ...COMMON.cta.split(/(?<=、)/).flatMap((t, k) => (k ? [h('br'), t] : [t])), h('small', { text: 'お金はかかりません' })),
+      h('div', { class: 'sd-acts' },
+        h('button', { class: 'sd-btn sd-line', type: 'button', onclick: () => saveImage(r, msg) }, '画像を保存'),
+        h('a', { class: 'sd-btn sd-line', href: xUrl, target: '_blank', rel: 'noopener' }, 'X にポストする'),
+        h('button', { class: 'sd-btn sd-line sd-again', type: 'button', onclick: () => { state = fresh(); go('start', 0); } }, 'もう一度')),
       msg));
 }
 

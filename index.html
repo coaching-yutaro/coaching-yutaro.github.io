@@ -292,12 +292,15 @@ body{letter-spacing:.03em}
 .xposts blockquote.twitter-tweet p{margin:0 0 6px;color:var(--ink);font-weight:700}
 .xposts blockquote.twitter-tweet a{color:var(--red);font-weight:700}
 </style>
+<link rel="stylesheet" href="shindan/sd.css">
 </head>
 <body>
 <header class="bar"><div class="row"><b class="brand"><span class="bn">YutaRooonのAPEX感度コーチング</span><span class="rn">リニューアル版</span></b><a href="#apply">申し込む</a></div></header>
 <div class="chap" aria-hidden="true"><div class="row"><span data-chap-n>はじめに</span><i><b></b></i><span data-chap-c></span></div></div>
 <section class="hero"><div class="w">
   <p class="q">その感度、どうやって決めましたか？</p>
+  <!-- エイムかんたん診断は shindan\app.js が作る（中身の文は shindan\data.js） -->
+  <div id="shindan-root" class="sd sd-embed" aria-live="polite"><noscript><p>診断を動かすには、JavaScript を有効にしてください。</p></noscript></div>
   <h1>優先順位が<br>ちがうままでは、<br><b>プロのエイムは<br>手に入りません。</b></h1>
   <p class="hero-note">よく「同じ感度を使い続けるのが、一番エイムが良くなる」と思っている人がいますが、自分に合っていない感度や、弱い感度を使い続けても、強くはなりません。<b>これが、悲しい現実です。</b></p>
   <blockquote class="hero-voice"><small>受けた人の感想</small><p>今まで受けたコーチングの中でビックリしたコーチングはないんだけどビックリしました。<strong>それ変更するの⁉️えぇぇぇ⁉️</strong>みたいな。</p><cite>@kokorobusaiku　2026.10　<a href="https://x.com/kokorobusaiku/status/2106548794330587594" target="_blank" rel="noopener">X で見る</a></cite></blockquote>
@@ -475,4 +478,28 @@ body{letter-spacing:.03em}
   addEventListener('scroll',upd,{passive:true});upd();
 })();</script>
 <script type="module" src="form/app.js"></script>
+<script type="module" src="shindan/app.js"></script>
+<script>
+(function(){
+  var root=document.documentElement,touched=false;
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){touched=true},{passive:true})});
+  function off(){var b=document.querySelector('.bar'),c=document.querySelector('.chap');return (b?b.offsetHeight:0)+(c?c.offsetHeight:0)}
+  function goal(t){return Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-off()))}
+  function jump(y){var s=root.style.scrollBehavior;root.style.scrollBehavior='auto';scrollTo(0,y);root.style.scrollBehavior=s}
+  function glide(t,dur){
+    var y0=scrollY,t0=performance.now();touched=false;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)dur=0;
+    (function f(now){if(touched)return;var k=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-k,3);jump(y0+(goal(t)-y0)*e);if(k<1)requestAnimationFrame(f)})(t0);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)),t=id&&document.getElementById(id);if(!t)return;
+    e.preventDefault();history.replaceState(null,'','#'+id);glide(t,700);
+  });
+  if(location.hash.length>1){
+    var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(t){var fix=function(){if(!touched)jump(goal(t))};addEventListener('load',function(){fix();setTimeout(fix,800);setTimeout(fix,2000)})}
+  }
+})();
+</script>
 </body></html>

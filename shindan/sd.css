@@ -1,0 +1,68 @@
+/* エイムかんたん診断の部品の見た目（診断ページと、募集ページの最初の画面の両方で使う）
+   色と字は本番の募集ページ（W5RG 白×章立て×赤と金）と同じ。名前はすべて sd- から始める */
+.sd{--sd-ink:#22201e;--sd-line:#e6e0d6;--sd-bg2:#f7f4ef;--sd-sub:#756e66;--sd-red:#8c2f2c;--sd-redg:linear-gradient(170deg,#a23d36,#7a2624);--sd-gold:#a8873f;
+--sd-g:"Zen Kaku Gothic Antique","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--sd-m:"Shippori Mincho B1","Yu Mincho",serif;
+color:var(--sd-ink);font-family:var(--sd-g);letter-spacing:.03em}
+.sd *,.sd *::before,.sd *::after{box-sizing:border-box}
+.sd p{text-wrap:pretty}
+/* 募集ページの「見出しの行の長さをそろえる（text-wrap:balance）」が効くと「ど／うやって」のように折れるので、ふつうの折り返しにする */
+.sd h1,.sd h2,.sd h3{text-wrap:wrap}
+.sd :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sd [data-focus]{outline:none}
+.sd-nw{white-space:nowrap}
+
+/* ボタン（本番と同じ：赤のグラデーションに金の細いふち） */
+.sd .sd-btn{display:block;width:100%;margin:0;border:0;border-radius:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;line-height:1.5;color:#fbf3e4;background:var(--sd-redg);box-shadow:inset 0 0 0 1px rgba(226,201,144,.55);padding:16px;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sd .sd-btn small{display:block;font-weight:400;font-size:11.5px;color:#ecd9a8}
+.sd .sd-btn.sd-line{background:#fff;color:var(--sd-ink);box-shadow:inset 0 0 0 1px #cfc8bd;font-size:15px;padding:13px 10px}
+.sd .sd-note{font-size:12.5px;line-height:1.8;color:var(--sd-sub);margin:0 0 14px}
+
+/* 最初の画面 */
+.sd-st{padding:44px 0 44px}
+.sd .sd-eb{margin:0;font-size:12px;color:var(--sd-red);font-weight:700;letter-spacing:.12em}
+.sd .sd-title{font-family:var(--sd-m);font-weight:400;font-size:clamp(28px,8vw,36px);line-height:1.5;margin:12px 0 24px;letter-spacing:.04em}
+.sd .sd-title b{font-weight:600;color:var(--sd-red)}
+.sd-facts{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--sd-ink)}
+.sd-facts li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--sd-line);font-weight:700}
+.sd-facts li::before{content:"";width:7px;height:7px;flex:none;background:var(--sd-gold);transform:rotate(45deg)}
+.sd-st .sd-note{margin:14px 0 0}
+
+/* 質問 */
+.sd-qz{padding:26px 0 44px}
+.sd-prog{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--sd-sub)}
+.sd-prog span{white-space:nowrap}
+.sd-prog b{font-family:var(--sd-g);font-size:24px;font-weight:700;color:var(--sd-red);line-height:1;margin-left:2px}
+.sd-prog i{flex:1;height:2px;background:var(--sd-line);position:relative}
+.sd-prog i u{position:absolute;left:0;top:0;bottom:0;background:var(--sd-red);transition:width .25s}
+.sd .sd-q{font-family:var(--sd-m);font-weight:600;font-size:21px;line-height:1.6;margin:22px 0 18px}
+.sd-opts{display:grid;gap:10px}
+.sd .sd-opt{display:block;width:100%;margin:0;text-align:left;font:inherit;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--sd-ink);background:#fff;border:1px solid #cfc8bd;border-radius:0;padding:15px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.sd .sd-opt[aria-pressed="true"]{border-color:var(--sd-red);background:#fbf4f1;box-shadow:inset 4px 0 0 var(--sd-red)}
+.sd .sd-back{margin-top:16px;background:none;border:0;font:inherit;font-size:14px;color:var(--sd-sub);padding:8px 0;cursor:pointer}
+
+/* 結果 */
+.sd-rs{padding:30px 0 40px}
+.sd .sd-you{margin:0;font-size:13px;color:var(--sd-sub)}
+.sd .sd-name{font-family:var(--sd-m);font-weight:600;font-size:clamp(32px,9.5vw,42px);line-height:1.3;margin:2px 0 16px;color:var(--sd-red)}
+.sd .sd-head{font-family:var(--sd-m);font-weight:600;font-size:19px;line-height:1.65;margin:0 0 12px;padding-top:16px;border-top:1px solid var(--sd-ink)}
+.sd .sd-body{margin:0;font-size:15px;line-height:1.9}
+.sd-box{background:var(--sd-bg2);padding:16px 18px;margin:16px 0 0}
+.sd .sd-box h2,.sd .sd-box h3{margin:0 0 4px;font-family:var(--sd-g);font-size:12.5px;font-weight:700;color:var(--sd-red);letter-spacing:.08em}
+.sd .sd-box p{margin:0;font-size:15px;line-height:1.9}
+.sd-common{margin-top:30px;padding-top:22px;border-top:1px solid var(--sd-line)}
+.sd .sd-offer{margin:0;font-weight:700;line-height:1.8}
+.sd .sd-price{margin:6px 0 16px;font-weight:700;color:var(--sd-red)}
+.sd-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sd-acts .sd-again{grid-column:1/-1}
+.sd .sd-saved{margin:8px 0 0;font-size:12.5px;color:var(--sd-sub);text-align:center}
+.sd .sd-saved:empty{display:none}
+
+/* 募集ページの最初の画面に入れたとき：枠で囲んで、ページの文と分ける */
+.sd-embed{margin:18px 0 8px;padding:0 18px;background:#fff;border:1px solid var(--sd-line);border-top:3px solid var(--sd-red);scroll-margin-top:96px}
+.sd-embed .sd-st{padding:22px 0 20px}
+.sd-embed .sd-title{font-size:clamp(24px,6.8vw,30px);margin:8px 0 10px}
+.sd .sd-inline{margin:0 0 16px;font-size:13.5px;font-weight:700;line-height:1.7}
+.sd-embed .sd-st .sd-note{margin:10px 0 0}
+.sd-embed .sd-qz{padding:20px 0 22px}
+.sd-embed .sd-q{font-size:19px}
+.sd-embed .sd-rs{padding:22px 0 22px}
