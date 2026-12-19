@@ -1,0 +1,65 @@
+/* エイムかんたん診断の見た目。色と字は本番の募集ページ（W5RG 白×章立て×赤と金）と同じ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{--ink:#22201e;--line:#e6e0d6;--bg2:#f7f4ef;--sub:#756e66;--red:#8c2f2c;--redg:linear-gradient(170deg,#a23d36,#7a2624);--goldc:#a8873f;
+--g:"Zen Kaku Gothic Antique","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--m:"Shippori Mincho B1","Yu Mincho",serif;--num:"Cormorant Garamond","Shippori Mincho B1",serif}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--g);font-size:15px;line-height:1.9;letter-spacing:.03em}
+p{text-wrap:pretty}
+h1,h2{text-wrap:balance}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+.w{max-width:600px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .row{max-width:600px;margin:0 auto;display:flex;align-items:center;padding:11px 20px}
+.brand{display:flex;flex-direction:column;line-height:1.35}
+.brand .bn{font-size:13.5px;font-weight:700}
+.brand .rn{font-size:10.5px;font-weight:700;color:var(--red)}
+main{min-height:calc(100svh - 130px)}
+footer{padding:26px 20px 40px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);text-align:center}
+
+/* ボタン（本番と同じ：赤のグラデーションに金の細いふち） */
+.btn{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;line-height:1.5;color:#fbf3e4;background:var(--redg);box-shadow:inset 0 0 0 1px rgba(226,201,144,.55);padding:16px;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn small{display:block;font-weight:400;font-size:11.5px;color:#ecd9a8}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #cfc8bd;font-size:15px;padding:13px 10px}
+
+/* 最初の画面 */
+.st{padding:44px 0 44px}
+.eb{margin:0;font-size:12px;color:var(--red);font-weight:700;letter-spacing:.12em}
+.st h1{font-family:var(--m);font-weight:400;font-size:clamp(28px,8vw,36px);line-height:1.5;margin:12px 0 24px;letter-spacing:.04em}
+.st h1 b{font-weight:600;color:var(--red)}
+.facts{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--ink)}
+.facts li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
+.facts li::before{content:"";width:7px;height:7px;flex:none;background:var(--goldc);transform:rotate(45deg)}
+.st .note{margin:14px 0 0}
+
+/* 質問 */
+.qz{padding:26px 0 44px}
+.prog{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--sub)}
+.prog span{white-space:nowrap}
+.prog b{font-family:var(--g);font-size:24px;font-weight:700;color:var(--red);line-height:1;margin-left:2px}
+.prog i{flex:1;height:2px;background:var(--line);position:relative}
+.prog i u{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .25s}
+.qz h2{font-family:var(--m);font-weight:600;font-size:21px;line-height:1.6;margin:22px 0 18px;outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink);background:#fff;border:1px solid #cfc8bd;border-radius:0;padding:15px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.opt[aria-pressed="true"]{border-color:var(--red);background:#fbf4f1;box-shadow:inset 4px 0 0 var(--red)}
+.back{margin-top:16px;background:none;border:0;font:inherit;font-size:14px;color:var(--sub);padding:8px 0;cursor:pointer}
+
+/* 結果 */
+.rs{padding:30px 0 40px}
+.rs .you{margin:0;font-size:13px;color:var(--sub)}
+.rs h1{font-family:var(--m);font-weight:600;font-size:clamp(32px,9.5vw,42px);line-height:1.3;margin:2px 0 16px;color:var(--red);outline:none}
+.rs .head{font-family:var(--m);font-weight:600;font-size:19px;line-height:1.65;margin:0 0 12px;padding-top:16px;border-top:1px solid var(--ink)}
+.rs .body{margin:0}
+.box{background:var(--bg2);padding:16px 18px;margin:16px 0 0}
+.box h2{margin:0 0 4px;font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.08em}
+.box p{margin:0}
+.common{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.common .offer{margin:0;font-weight:700}
+.common .price{margin:6px 0 16px;font-weight:700;color:var(--red)}
+.note{font-size:12.5px;color:var(--sub);margin:0 0 14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acts .again{grid-column:1/-1}
+.saved{margin:8px 0 0;font-size:12.5px;color:var(--sub);text-align:center}
+.saved:empty{display:none}
+.nw{white-space:nowrap}
